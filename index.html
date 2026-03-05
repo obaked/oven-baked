@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920,initial-scale=1" />
+  <title>OVEN BAKED — Scenic Background</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage" aria-hidden="true">
+    <div class="vignette"></div>
+
+    <!-- left scenic cluster: ember orb + flame accents -->
+    <div class="left-decor">
+      <div class="ember-orb" aria-hidden="true"></div>
+      <div class="flame-grid">
+        <div class="flame"></div>
+        <div class="flame"></div>
+        <div class="flame"></div>
+      </div>
+    </div>
+
+    <!-- center scenic: distant horizon + soft glow -->
+    <div class="center-scenery" aria-hidden="true">
+      <svg class="horizon" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#170101"/>
+            <stop offset="45%" stop-color="#2b0400"/>
+            <stop offset="100%" stop-color="#120201"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="50%" cy="40%" r="40%">
+            <stop offset="0%" stop-color="#ff4f26" stop-opacity="0.85"/>
+            <stop offset="40%" stop-color="#ff4f26" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="100%" height="100%" fill="url(#skyGrad)"/>
+        <ellipse cx="960" cy="760" rx="820" ry="120" fill="rgba(0,0,0,0.45)"/>
+        <circle cx="980" cy="280" r="160" fill="url(#sunGlow)" />
+        <g class="distant-embers" opacity="0.18">
+          <circle cx="420" cy="360" r="18" fill="#ff7a4b"/>
+          <circle cx="1500" cy="420" r="12" fill="#ff956a"/>
+          <circle cx="1200" cy="320" r="10" fill="#ff6a40"/>
+          <circle cx="700" cy="300" r="14" fill="#ff8b5a"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- right scenic cluster: ember halo + drifting sparks -->
+    <div class="right-decor">
+      <div class="ember-halo" aria-hidden="true"></div>
+      <div class="spark-field" aria-hidden="true"></div>
+    </div>
+
+    <svg class="grain" preserveAspectRatio="none" viewBox="0 0 1920 1080" aria-hidden="true">
+      <filter id="noise"><feTurbulence baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+      <rect width="100%" height="100%" filter="url(#noise)" opacity="0.02"/>
+    </svg>
+  </div>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>
